@@ -1,0 +1,35 @@
+from datetime import datetime
+
+def add_entry():
+    entry = input("Write your journal entry: ")
+    with open ("journal.txt", "a") as file:
+        date = datetime.now().strftime("%D %H:%M:%S")
+        file.write(date + " " + entry + "\n")
+
+    print("entry saved")
+
+def view_entries():
+    with open ("journal.txt", "r") as file:
+        print("your journal entries:\n")
+        index = 0
+        for line in file:
+            print(f'{index}.{line.strip()}')
+            index += 1
+
+while True:
+    print("\nWelcome to journal entry app")
+    print("1. Add entry\n2. View entries\n3. Exit")
+    choice=int(input("Choose an option: "))
+    
+    if choice == 1:
+        add_entry()
+    
+    elif choice == 2:
+        view_entries()
+    
+    elif choice == 3:
+        print("\nGoodbye.")
+        break
+    
+    else:
+        print("Invalid choice. Enter a valid option.")
